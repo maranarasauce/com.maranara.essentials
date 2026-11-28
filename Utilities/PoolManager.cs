@@ -71,6 +71,12 @@ namespace Maranara.Utility
             time.Init(src);
             src.Play();
         }
+#else
+        const string NOT_IMPLEMENTED = "Enable Addressables to use the Pool Manager.";
+        public static void PlayAudio(AudioInfo info, Vector3 position)
+        {
+            throw new NotImplementedException(NOT_IMPLEMENTED);
+        }
 #endif
     }
 }
