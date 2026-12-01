@@ -161,6 +161,26 @@ namespace Maranara.Utility
             loop = doLoop;
         }
 
+        public void ChangeSpeed(float speed)
+        {
+            this.speed = speed;
+        }
+
+        public void ChangeRotationSpeed(float speed)
+        {
+            rotSpeed = speed;
+        }
+
+        public void ToggleLook(bool doLook)
+        {
+            look = doLook;
+        }
+
+        public void ToggleLockY(bool doLockY)
+        {
+            lockY = doLockY;
+        }
+
         private void OnDrawGizmos()
         {
             if (waypointGroup != null && waypoints.Length != waypointGroup.childCount)
