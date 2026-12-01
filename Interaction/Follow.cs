@@ -156,6 +156,11 @@ namespace Maranara.Utility
                 transform.localScale = MoveTowards(startScale, transform.localScale, targetScale, scaleSpeed);
         }
 
+        public void ToggleLoop(bool doLoop)
+        {
+            loop = doLoop;
+        }
+
         private void OnDrawGizmos()
         {
             if (waypointGroup != null && waypoints.Length != waypointGroup.childCount)
