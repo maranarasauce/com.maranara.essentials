@@ -11,6 +11,7 @@ namespace Maranara.Utility
     {
         [Tooltip("Disable the GameObject instead of destroying")] [SerializeField] private bool disableInstead;
         [Tooltip("The delay before destruction in seconds")] [SerializeField] private float delay;
+        [Tooltip("Particle that spawns when destruction occurs")][SerializeField] private GameObject fx;
         [Tooltip("If filled, the GameObject destroys after AudioSource clip's length")] [SerializeField] private AudioSource referenceLength;
         private float time;
 
@@ -38,6 +39,8 @@ namespace Maranara.Utility
 
         private void End()
         {
+            if (fx)
+                GameObject.Instantiate(fx, transform.position, Quaternion.identity);
             if (disableInstead)
                 gameObject.SetActive(false);
             else Destroy(gameObject);
